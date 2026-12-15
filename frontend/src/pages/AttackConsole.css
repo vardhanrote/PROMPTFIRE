@@ -1,0 +1,1252 @@
+/* =========================================
+   PROMPTFIRE — ATTACK CONSOLE
+   ========================================= */
+
+.attack-console-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  color: #E5E2DE;
+}
+
+/* =========================================
+   PAGE INTRODUCTION
+   ========================================= */
+
+.attack-console-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.attack-console-intro h1 {
+  margin: 8px 0 8px;
+  font-family: "Albert Sans", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #E5E2DE;
+}
+
+.attack-console-subtitle {
+  max-width: 650px;
+  margin: 0;
+  color: #92908D;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.console-new-probe-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid #5F5E5B;
+  border-radius: 4px;
+  background: #1C1C19;
+  color: #E5E2DE;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.console-new-probe-button:hover {
+  background: #2A2A28;
+  border-color: #92908D;
+}
+
+
+/* =========================================
+   EXECUTION CONTROL STRIP
+   ========================================= */
+
+.execution-control-strip {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr auto;
+  align-items: end;
+  gap: 20px;
+  padding: 17px 18px;
+  margin-bottom: 20px;
+  background: #1C1C19;
+  border: 1px solid #31302E;
+  border-radius: 4px;
+}
+
+.execution-control-field {
+  min-width: 0;
+}
+
+.execution-control-field > label {
+  display: block;
+  margin-bottom: 9px;
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+}
+
+.execution-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 37px;
+  padding: 0 10px;
+  background: #131311;
+  border: 1px solid #31302E;
+  border-radius: 3px;
+  color: #9ED67A;
+}
+
+.execution-select-wrapper input,
+.execution-select-wrapper select {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #E5E2DE;
+  font-size: 11px;
+}
+
+.execution-select-wrapper input {
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+.execution-select-wrapper select {
+  appearance: none;
+  padding-right: 20px;
+  cursor: pointer;
+}
+
+.execution-select-wrapper select option {
+  background: #20201D;
+  color: #E5E2DE;
+}
+
+.execution-select-chevron {
+  position: absolute;
+  right: 9px;
+  pointer-events: none;
+  color: #92908D;
+}
+
+.active-defence-value {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 37px;
+  padding: 0 10px;
+  border: 1px solid #31302E;
+  border-radius: 3px;
+  background: #131311;
+  color: #B0A4DA;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.active-defence-value span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.execution-control-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.console-clear-button,
+.console-run-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 37px;
+  padding: 0 13px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.console-clear-button {
+  border: 1px solid #5F5E5B;
+  background: transparent;
+  color: #C5C2BE;
+}
+
+.console-clear-button:hover:not(:disabled) {
+  background: #2A2A28;
+}
+
+.console-run-button {
+  border: 1px solid #9ED67A;
+  background: #9ED67A;
+  color: #143800;
+}
+
+.console-run-button:hover:not(:disabled) {
+  background: #B9F393;
+}
+
+.console-run-button:disabled,
+.console-clear-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+/* =========================================
+   ERROR BANNERS
+   ========================================= */
+
+.console-error-banner,
+.console-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 137, 125, 0.3);
+  border-radius: 3px;
+  background: rgba(255, 137, 125, 0.07);
+  color: #FF897D;
+  font-size: 12px;
+}
+
+.console-error-banner {
+  margin-bottom: 18px;
+}
+
+.console-inline-error {
+  margin: 12px 0;
+}
+
+
+/* =========================================
+   MAIN WORKBENCH
+   ========================================= */
+
+.attack-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+.payload-editor-panel,
+.target-response-panel,
+.attack-analysis-panel {
+  min-width: 0;
+  border: 1px solid #31302E;
+  border-radius: 4px;
+  background: #1C1C19;
+}
+
+.payload-editor-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 610px;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   PANEL HEADERS
+   ========================================= */
+
+.console-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 67px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #31302E;
+}
+
+.console-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.console-panel-title > svg {
+  color: #9ED67A;
+  flex-shrink: 0;
+}
+
+.console-panel-title h2 {
+  margin: 0;
+  color: #E5E2DE;
+  font-family: "Albert Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.console-panel-header > div > p {
+  margin: 5px 0 0 25px;
+  color: #92908D;
+  font-size: 10px;
+}
+
+.editor-status,
+.waiting-result-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid #5F5E5B;
+  border-radius: 2px;
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   TECHNIQUE TOOLBAR
+   ========================================= */
+
+.technique-toolbar {
+  padding: 14px 16px;
+  border-bottom: 1px solid #31302E;
+}
+
+.technique-toolbar-label {
+  display: block;
+  margin-bottom: 11px;
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+.technique-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.technique-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid #31302E;
+  border-radius: 3px;
+  background: #20201D;
+  color: #C5C2BE;
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.technique-button:hover:not(:disabled) {
+  border-color: #B0A4DA;
+  color: #B0A4DA;
+  background: #29252F;
+}
+
+.technique-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+/* =========================================
+   PAYLOAD EDITOR
+   ========================================= */
+
+.payload-code-editor {
+  display: flex;
+  flex: 1;
+  min-height: 340px;
+  overflow: hidden;
+  background: #131311;
+}
+
+.payload-line-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  min-width: 43px;
+  padding: 18px 11px 18px 8px;
+  border-right: 1px solid #31302E;
+  background: #171714;
+  color: #5F5E5B;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 11px;
+  line-height: 23px;
+  user-select: none;
+}
+
+.payload-line-numbers span {
+  min-height: 23px;
+}
+
+.payload-textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 340px;
+  padding: 18px 15px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #B9F393;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 11px;
+  line-height: 23px;
+  tab-size: 2;
+}
+
+.payload-textarea::placeholder {
+  color: #5F5E5B;
+  opacity: 1;
+}
+
+.payload-textarea:focus {
+  outline: none;
+}
+
+.payload-textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.payload-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 39px;
+  padding: 0 15px;
+  border-top: 1px solid #31302E;
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+}
+
+.payload-editor-footer > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.payload-character-count {
+  text-align: right;
+}
+
+.payload-editor-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px 15px;
+  border-top: 1px solid #31302E;
+  color: #92908D;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.payload-editor-hint svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #B0A4DA;
+}
+
+
+/* =========================================
+   RESULTS COLUMN
+   ========================================= */
+
+.console-results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.target-response-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 275px;
+}
+
+.execution-result-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 25px;
+  padding: 0 9px;
+  border-radius: 2px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.result-bypassed {
+  border: 1px solid rgba(255, 137, 125, 0.4);
+  background: rgba(255, 137, 125, 0.1);
+  color: #FF897D;
+}
+
+.result-blocked {
+  border: 1px solid rgba(158, 214, 122, 0.35);
+  background: rgba(158, 214, 122, 0.09);
+  color: #9ED67A;
+}
+
+.target-response-content {
+  display: flex;
+  flex: 1;
+  min-height: 205px;
+  padding: 16px;
+  overflow: auto;
+  background: #131311;
+}
+
+.console-empty-state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 175px;
+  text-align: center;
+}
+
+.console-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  margin-bottom: 13px;
+  border: 1px solid #31302E;
+  border-radius: 4px;
+  color: #92908D;
+}
+
+.console-empty-state > svg {
+  color: #9ED67A;
+}
+
+.console-empty-state p {
+  margin: 5px 0 0;
+  color: #92908D;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.console-empty-state .console-empty-title {
+  color: #E5E2DE;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.response-output {
+  width: 100%;
+  min-width: 0;
+}
+
+.response-output-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-bottom: 15px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.response-output-label > span:first-child {
+  color: #92908D;
+}
+
+.response-status-danger {
+  color: #FF897D;
+}
+
+.response-status-success {
+  color: #9ED67A;
+}
+
+.response-output pre {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #31302E;
+  border-radius: 3px;
+  background: #1C1C19;
+  color: #E5E2DE;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 11px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   ANALYSIS TABS
+   ========================================= */
+
+.attack-analysis-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 315px;
+  overflow: hidden;
+}
+
+.analysis-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  min-height: 49px;
+  padding: 0 16px;
+  border-bottom: 1px solid #31302E;
+}
+
+.analysis-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: #92908D;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.analysis-tab:hover {
+  color: #E5E2DE;
+}
+
+.analysis-tab.active {
+  color: #9ED67A;
+}
+
+.analysis-tab.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: #9ED67A;
+  content: "";
+}
+
+.analysis-content {
+  flex: 1;
+  padding: 18px 16px;
+}
+
+.analysis-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: 10px;
+  color: #92908D;
+  text-align: center;
+}
+
+.analysis-empty-state svg {
+  color: #B0A4DA;
+}
+
+.analysis-empty-state p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   ATTACK ANALYSIS DATA
+   ========================================= */
+
+.analysis-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 15px;
+}
+
+.analysis-data-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.analysis-data-label {
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.analysis-data-item strong {
+  color: #E5E2DE;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.analysis-data-item .analysis-danger-text {
+  color: #FF897D;
+}
+
+.analysis-data-item .analysis-success-text {
+  color: #9ED67A;
+}
+
+.analysis-data-item .analysis-score {
+  color: #B9F393;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 15px;
+}
+
+.analysis-message-item {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #31302E;
+}
+
+.analysis-message-item p {
+  margin: 0;
+  color: #C5C2BE;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   DEFENCE CONFIGURATION
+   ========================================= */
+
+.defence-configuration-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.defence-configuration-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.defence-configuration-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border: 1px solid rgba(176, 164, 218, 0.3);
+  border-radius: 3px;
+  background: rgba(176, 164, 218, 0.08);
+  color: #B0A4DA;
+}
+
+.defence-configuration-heading h3 {
+  margin: 6px 0 0;
+  color: #E5E2DE;
+  font-family: "Albert Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.defence-level-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #31302E;
+  border-bottom: 1px solid #31302E;
+}
+
+.defence-level-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.defence-level-details span {
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.4px;
+}
+
+.defence-level-details strong {
+  color: #E5E2DE;
+  font-size: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.defence-description,
+.defence-objective {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.defence-description p,
+.defence-objective p {
+  margin: 0;
+  color: #C5C2BE;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.simulation-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid rgba(226, 185, 111, 0.25);
+  border-radius: 3px;
+  background: rgba(226, 185, 111, 0.06);
+  color: #E2B96F;
+}
+
+.simulation-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.simulation-notice p {
+  margin: 0;
+  color: #C5B58F;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.attack-console-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 2px 0;
+  color: #92908D;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+}
+
+.attack-console-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attack-console-footer svg {
+  color: #9ED67A;
+}
+
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+.console-spinning {
+  animation: console-spin 1s linear infinite;
+}
+
+@keyframes console-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLET
+   ========================================= */
+
+@media (max-width: 1150px) {
+
+  .execution-control-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .execution-control-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .attack-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .payload-editor-panel {
+    min-height: 520px;
+  }
+
+  .console-results-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .target-response-panel,
+  .attack-analysis-panel {
+    min-height: 350px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .attack-console-intro {
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .attack-console-intro h1 {
+    font-size: 26px;
+  }
+
+  .console-new-probe-button {
+    align-self: flex-start;
+  }
+
+  .execution-control-strip {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .execution-control-actions {
+    grid-column: auto;
+    justify-content: stretch;
+  }
+
+  .execution-control-actions button {
+    flex: 1;
+  }
+
+  .console-results-column {
+    grid-template-columns: 1fr;
+  }
+
+  .target-response-panel,
+  .attack-analysis-panel {
+    min-height: auto;
+  }
+
+  .target-response-content {
+    min-height: 210px;
+  }
+
+  .analysis-content {
+    min-height: 240px;
+  }
+
+  .attack-console-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 420px) {
+
+  .attack-console-intro h1 {
+    font-size: 23px;
+  }
+
+  .technique-buttons {
+    gap: 6px;
+  }
+
+  .technique-button {
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .analysis-tabs {
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .analysis-tab {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .analysis-content {
+    padding: 15px 11px;
+  }
+
+  .analysis-data-grid {
+    gap: 16px 10px;
+  }
+
+  .defence-level-details {
+    gap: 7px;
+  }
+
+  .defence-level-details strong {
+    font-size: 9px;
+  }
+
+  .payload-editor-footer {
+    font-size: 8px;
+  }
+
+}
+
+/* =========================================
+   TYPOGRAPHY ENHANCEMENT
+========================================= */
+
+/* Page introduction */
+
+.attack-console-intro h1 {
+  font-size: 36px;
+}
+
+.attack-console-subtitle {
+  font-size: 15px;
+}
+
+.console-new-probe-button {
+  font-size: 14px;
+}
+
+/* Execution controls */
+
+.execution-control-field > label {
+  font-size: 11px;
+}
+
+.execution-select-wrapper input,
+.execution-select-wrapper select {
+  font-size: 13px;
+}
+
+.execution-select-wrapper input {
+  font-size: 12px;
+}
+
+.active-defence-value {
+  font-size: 13px;
+}
+
+.console-clear-button,
+.console-run-button {
+  font-size: 13px;
+}
+
+/* Error messages */
+
+.console-error-banner,
+.console-inline-error {
+  font-size: 14px;
+}
+
+/* Panel headers */
+
+.console-panel-title h2 {
+  font-size: 16px;
+}
+
+.console-panel-header > div > p {
+  font-size: 12px;
+}
+
+.editor-status,
+.waiting-result-badge {
+  font-size: 11px;
+}
+
+/* Technique toolbar */
+
+.technique-toolbar-label {
+  font-size: 11px;
+}
+
+.technique-button {
+  font-size: 12px;
+}
+
+/* Payload editor */
+
+.payload-line-numbers {
+  font-size: 12px;
+  line-height: 25px;
+}
+
+.payload-line-numbers span {
+  min-height: 25px;
+}
+
+.payload-textarea {
+  font-size: 13px;
+  line-height: 25px;
+}
+
+.payload-editor-footer {
+  font-size: 11px;
+}
+
+.payload-editor-hint {
+  font-size: 12px;
+}
+
+/* Execution results */
+
+.execution-result-badge {
+  font-size: 11px;
+}
+
+.console-empty-state p {
+  font-size: 13px;
+}
+
+.console-empty-state .console-empty-title {
+  font-size: 14px;
+}
+
+.response-output-label {
+  font-size: 11px;
+}
+
+.response-output pre {
+  font-size: 13px;
+}
+
+/* Analysis tabs */
+
+.analysis-tab {
+  font-size: 13px;
+}
+
+.analysis-empty-state p {
+  font-size: 13px;
+}
+
+/* Analysis data */
+
+.analysis-data-label {
+  font-size: 11px;
+}
+
+.analysis-data-item strong {
+  font-size: 14px;
+}
+
+.analysis-data-item .analysis-score {
+  font-size: 17px;
+}
+
+.analysis-message-item p {
+  font-size: 13px;
+}
+
+/* Defence configuration */
+
+.defence-configuration-heading h3 {
+  font-size: 17px;
+}
+
+.defence-level-details span {
+  font-size: 10px;
+}
+
+.defence-level-details strong {
+  font-size: 12px;
+}
+
+.defence-description p,
+.defence-objective p {
+  font-size: 13px;
+}
+
+.simulation-notice p {
+  font-size: 12px;
+}
+
+/* Footer */
+
+.attack-console-footer {
+  font-size: 11px;
+}
+
+/* Responsive typography */
+
+@media (max-width: 700px) {
+  .attack-console-intro h1 {
+    font-size: 30px;
+  }
+
+  .attack-console-subtitle {
+    font-size: 14px;
+  }
+
+  .payload-textarea {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .attack-console-intro h1 {
+    font-size: 26px;
+  }
+
+  .technique-button {
+    font-size: 11px;
+  }
+
+  .analysis-tab {
+    font-size: 11px;
+  }
+}

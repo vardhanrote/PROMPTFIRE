@@ -1,0 +1,437 @@
+/* PROMPTFIRE — Application Layout */
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-background);
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar-brand {
+  height: 64px;
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 26px 12px;
+}
+
+.sidebar-link {
+  min-height: 40px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.sidebar-link-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-link:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface-low);
+}
+
+.sidebar-link.active {
+  color: var(--color-primary);
+  background: rgba(158, 214, 122, 0.07);
+}
+
+.sidebar-active-indicator {
+  width: 3px;
+  height: 18px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.sidebar-profile {
+  margin-top: auto;
+  min-height: 68px;
+  padding: 12px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-information {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-role {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.profile-status {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+/* Main content */
+
+.app-main {
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+}
+
+/* Topbar */
+
+.topbar {
+  height: var(--topbar-height);
+  padding: 0 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: rgba(19, 19, 17, 0.96);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.topbar-breadcrumb,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-breadcrumb {
+  gap: 12px;
+  font-size: 12px;
+}
+
+.breadcrumb-root {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.breadcrumb-divider {
+  color: var(--color-outline);
+}
+
+.breadcrumb-current {
+  color: var(--color-text-primary);
+}
+
+.topbar-actions {
+  gap: 16px;
+}
+
+.topbar-icon-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.topbar-icon-button:hover {
+  color: var(--color-text-primary);
+}
+
+.notification-indicator {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-border);
+}
+
+.topbar-environment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+.environment-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* Workspace */
+
+.app-content {
+  max-width: var(--workspace-max-width);
+  margin: 0 auto;
+  padding: 36px 40px 56px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 64px;
+    min-width: 64px;
+  }
+
+  .sidebar-brand {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sidebar-brand span,
+  .sidebar-link-content span,
+  .profile-information,
+  .profile-status {
+    display: none;
+  }
+
+  .sidebar-navigation {
+    padding: 20px 8px;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar-link-content {
+    justify-content: center;
+  }
+
+  .sidebar-active-indicator {
+    display: none;
+  }
+
+  .sidebar-profile {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .app-main {
+    width: calc(100% - 64px);
+    margin-left: 64px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .topbar-environment {
+    display: none;
+  }
+
+  .app-content {
+    padding: 24px 18px;
+  }
+}
+
+/* =========================================
+   PROMPTFIRE — SIDEBAR & TOPBAR TYPOGRAPHY
+   ========================================= */
+
+/* Sidebar brand */
+.sidebar-brand {
+  font-size: 17px;
+  letter-spacing: 1.4px;
+}
+
+.sidebar-brand svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Navigation labels */
+.sidebar-link {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sidebar-link-content {
+  gap: 12px;
+}
+
+.sidebar-link-content svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Operator profile */
+.profile-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.profile-role {
+  font-size: 13px;
+}
+
+.profile-status {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+
+/* Topbar breadcrumb */
+.topbar-breadcrumb {
+  font-size: 14px;
+  gap: 14px;
+}
+
+.breadcrumb-root {
+  font-size: 12px;
+}
+
+.breadcrumb-current {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.breadcrumb-divider {
+  font-size: 15px;
+}
+
+/* Topbar icons */
+.topbar-icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* =========================================
+   TOPBAR — TYPOGRAPHY REFINEMENT
+   ========================================= */
+
+/* PROMPTFIRE breadcrumb */
+.topbar-breadcrumb {
+  font-size: 15px;
+  gap: 15px;
+}
+
+.breadcrumb-root {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.breadcrumb-divider {
+  font-size: 16px;
+}
+
+.breadcrumb-current {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Search, help and notification icons */
+.topbar-actions {
+  gap: 19px;
+}
+
+.topbar-icon-button {
+  padding: 7px;
+}
+
+.topbar-icon-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Notification indicator */
+.notification-indicator {
+  width: 6px;
+  height: 6px;
+}
+
+/* Environment indicator */
+.topbar-environment {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  gap: 9px;
+}
+
+.environment-dot {
+  width: 7px;
+  height: 7px;
+}
+
+/* Topbar divider */
+.topbar-divider {
+  height: 21px;
+}

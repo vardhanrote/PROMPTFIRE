@@ -1,0 +1,28 @@
+@"
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+venv/
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+
+# Build and IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+"@ | Set-Content .gitignore

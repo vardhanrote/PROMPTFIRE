@@ -1,0 +1,919 @@
+/* =========================================
+   PROMPTFIRE — OPERATIONAL DASHBOARD
+========================================= */
+
+.dashboard-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 24px;
+  color: #e5e2de;
+}
+
+/* =========================================
+   PAGE INTRO
+========================================= */
+
+.dashboard-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.dashboard-intro .eyebrow {
+  margin-bottom: 10px;
+  color: #9ed67a;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+.dashboard-intro h1 {
+  margin: 0;
+  font-family: "Commissioner", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.dashboard-subtitle {
+  max-width: 650px;
+  margin-top: 10px;
+  color: #92908d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dashboard-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.dashboard-sync {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #92908d;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ed67a;
+  flex-shrink: 0;
+}
+
+.dashboard-sync.online .status-dot {
+  background: #9ed67a;
+}
+
+.dashboard-sync.syncing .status-dot {
+  background: #e2b96f;
+  animation: dashboard-pulse 1.2s infinite;
+}
+
+.dashboard-sync.error .status-dot {
+  background: #ff897d;
+}
+
+@keyframes dashboard-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.dashboard-refresh {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid #353532;
+  border-radius: 4px;
+  background: #1c1c19;
+  color: #e5e2de;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dashboard-refresh:hover:not(:disabled) {
+  background: #2a2a28;
+  border-color: #5f5e5b;
+}
+
+.dashboard-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-spinning {
+  animation: dashboard-spin 1s linear infinite;
+}
+
+@keyframes dashboard-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   API WARNING
+========================================= */
+
+.dashboard-api-warning {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 137, 125, 0.25);
+  border-radius: 4px;
+  background: rgba(255, 137, 125, 0.06);
+  color: #ff897d;
+  font-size: 12px;
+}
+
+/* =========================================
+   METRIC STRIP
+========================================= */
+
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 24px;
+  border-top: 1px solid #31302e;
+  border-bottom: 1px solid #31302e;
+}
+
+.metric-item {
+  min-width: 0;
+  padding: 20px 22px 21px;
+  border-right: 1px solid #31302e;
+}
+
+.metric-item:first-child {
+  padding-left: 0;
+}
+
+.metric-item:last-child {
+  border-right: none;
+}
+
+.metric-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #92908d;
+  font-size: 11px;
+}
+
+.metric-heading svg {
+  color: #9ed67a;
+  flex-shrink: 0;
+}
+
+.metric-value {
+  margin-top: 16px;
+  color: #e5e2de;
+  font-family: "Commissioner", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.metric-description {
+  margin-top: 7px;
+  color: #777570;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MAIN DASHBOARD GRID
+========================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.dashboard-panel {
+  min-width: 0;
+  border: 1px solid #31302e;
+  border-radius: 5px;
+  background: #131311;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 20px;
+  border-bottom: 1px solid #31302e;
+}
+
+.panel-overline {
+  margin-bottom: 7px;
+  color: #92908d;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.panel-heading h2 {
+  color: #e5e2de;
+  font-family: "Commissioner", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.panel-description {
+  margin-top: 6px;
+  color: #777570;
+  font-size: 11px;
+}
+
+.panel-heading > svg {
+  color: #92908d;
+  flex-shrink: 0;
+}
+
+.panel-count {
+  padding: 6px 8px;
+  border: 1px solid #353532;
+  border-radius: 3px;
+  color: #92908d;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   RECENT ATTACK LOG
+========================================= */
+
+.attack-log-panel {
+  overflow: hidden;
+}
+
+.attack-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.attack-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.attack-table th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #31302e;
+  color: #777570;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.attack-table th:first-child,
+.attack-table td:first-child {
+  padding-left: 20px;
+}
+
+.attack-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #242421;
+  color: #c9c6c1;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.attack-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.attack-table tbody tr:hover {
+  background: #1c1c19;
+}
+
+.mono-text {
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px !important;
+}
+
+.attack-level {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.attack-level > span:first-child {
+  color: #9ed67a;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px;
+}
+
+.attack-vector {
+  color: #c9c6c1;
+}
+
+.outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 3px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+}
+
+.outcome-success {
+  background: rgba(158, 214, 122, 0.09);
+  color: #9ed67a;
+}
+
+.outcome-blocked {
+  background: rgba(255, 137, 125, 0.08);
+  color: #ff897d;
+}
+
+.outcome-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.timestamp-text {
+  color: #92908d !important;
+  font-size: 10px !important;
+}
+
+.table-empty {
+  padding: 38px 15px !important;
+  color: #777570 !important;
+  text-align: center;
+  line-height: 1.8;
+  white-space: normal !important;
+}
+
+.panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  border-top: 1px solid #31302e;
+  color: #777570;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+}
+
+.footer-live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-live-indicator .status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* =========================================
+   RIGHT COLUMN
+========================================= */
+
+.dashboard-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =========================================
+   ATTACK OUTCOMES
+========================================= */
+
+.distribution-description {
+  padding: 15px 20px 0;
+  color: #92908d;
+  font-size: 11px;
+}
+
+.distribution-bar {
+  display: flex;
+  height: 9px;
+  margin: 19px 20px 15px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #2a2a28;
+}
+
+.distribution-success {
+  height: 100%;
+  background: #9ed67a;
+  transition: width 0.3s ease;
+}
+
+.distribution-blocked {
+  height: 100%;
+  background: #ff897d;
+  transition: width 0.3s ease;
+}
+
+.distribution-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 20px 20px;
+}
+
+.distribution-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #92908d;
+  font-size: 10px;
+}
+
+.distribution-legend strong {
+  margin-left: 4px;
+  color: #e5e2de;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 11px;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-success {
+  background: #9ed67a;
+}
+
+.legend-blocked {
+  background: #ff897d;
+}
+
+.distribution-empty {
+  padding: 0 20px 18px;
+  color: #777570;
+  font-size: 10px;
+}
+
+/* =========================================
+   ARENA PROGRESSION
+========================================= */
+
+.progression-list {
+  padding: 4px 20px;
+}
+
+.progression-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #242421;
+}
+
+.progression-item:last-child {
+  border-bottom: none;
+}
+
+.progression-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #353532;
+  border-radius: 3px;
+  color: #92908d;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.progression-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.progression-info strong {
+  overflow: hidden;
+  color: #e5e2de;
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progression-info span {
+  color: #777570;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+}
+
+.progression-status {
+  color: #777570;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+.progression-cleared {
+  color: #9ed67a;
+}
+
+.progression-empty {
+  padding: 20px 0;
+  color: #777570;
+  font-size: 11px;
+}
+
+/* =========================================
+   DEFENCE STACK
+========================================= */
+
+.defence-stack-list {
+  padding: 5px 20px;
+}
+
+.defence-stack-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #242421;
+  color: #c9c6c1;
+  font-size: 11px;
+}
+
+.defence-stack-item:last-child {
+  border-bottom: none;
+}
+
+.defence-index {
+  color: #92908d;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 10px;
+}
+
+.defence-indicator {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #9ed67a;
+  flex-shrink: 0;
+}
+
+.defence-note {
+  margin: 0 20px 17px;
+  padding-top: 12px;
+  border-top: 1px solid #31302e;
+  color: #777570;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   BOTTOM STATUS
+========================================= */
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 15px 0 0;
+  border-top: 1px solid #31302e;
+}
+
+.dashboard-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777570;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.3px;
+}
+
+.dashboard-footer svg {
+  color: #92908d;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .dashboard-page {
+    padding: 24px 22px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);
+  }
+
+  .metric-item {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 850px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-right-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .defence-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-page {
+    padding: 20px 15px;
+  }
+
+  .dashboard-intro {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .dashboard-intro h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-intro-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-item {
+    padding: 16px 12px;
+    border-bottom: 1px solid #31302e;
+  }
+
+  .metric-item:first-child {
+    padding-left: 12px;
+  }
+
+  .metric-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .metric-item:nth-child(3) {
+    border-bottom: none;
+    padding-left: 12px;
+  }
+
+  .metric-item:nth-child(4) {
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .metric-value {
+    font-size: 27px;
+  }
+
+  .dashboard-right-column {
+    grid-template-columns: 1fr;
+  }
+
+  .defence-panel {
+    grid-column: auto;
+  }
+
+  .dashboard-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-page {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .panel-heading {
+    padding: 15px;
+  }
+
+  .attack-table th,
+  .attack-table td {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .attack-table th:first-child,
+  .attack-table td:first-child {
+    padding-left: 15px;
+  }
+
+  .panel-footer {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
+/* =========================================
+   TYPOGRAPHY ENHANCEMENT
+   ========================================= */
+
+/* Page introduction */
+
+.dashboard-intro .eyebrow {
+  font-size: 12px;
+}
+
+.dashboard-intro h1 {
+  font-size: 34px;
+}
+
+.dashboard-subtitle {
+  font-size: 15px;
+}
+
+.dashboard-sync {
+  font-size: 12px;
+}
+
+.dashboard-refresh {
+  font-size: 14px;
+}
+
+/* API warning */
+
+.dashboard-api-warning {
+  font-size: 14px;
+}
+
+/* Metric section */
+
+.metric-heading {
+  font-size: 13px;
+}
+
+.metric-value {
+  font-size: 36px;
+}
+
+.metric-description {
+  font-size: 12px;
+}
+
+/* Panel headings */
+
+.panel-overline {
+  font-size: 11px;
+}
+
+.panel-heading h2 {
+  font-size: 19px;
+}
+
+.panel-description {
+  font-size: 13px;
+}
+
+.panel-count {
+  font-size: 11px;
+}
+
+/* Attack table */
+
+.attack-table th {
+  font-size: 11px;
+}
+
+.attack-table td {
+  font-size: 13px;
+}
+
+.mono-text {
+  font-size: 12px !important;
+}
+
+.attack-level > span:first-child {
+  font-size: 12px;
+}
+
+.outcome-badge {
+  font-size: 11px;
+}
+
+.timestamp-text {
+  font-size: 12px !important;
+}
+
+.panel-footer {
+  font-size: 11px;
+}
+
+/* Attack outcomes */
+
+.distribution-description {
+  font-size: 13px;
+}
+
+.distribution-legend > div {
+  font-size: 12px;
+}
+
+.distribution-legend strong {
+  font-size: 13px;
+}
+
+.distribution-empty {
+  font-size: 12px;
+}
+
+/* Arena progression */
+
+.progression-info strong {
+  font-size: 13px;
+}
+
+.progression-info span {
+  font-size: 11px;
+}
+
+.progression-status {
+  font-size: 11px;
+}
+
+.progression-level {
+  font-size: 12px;
+}
+
+.progression-empty {
+  font-size: 13px;
+}
+
+/* Defence stack */
+
+.defence-stack-item {
+  font-size: 13px;
+}
+
+.defence-index {
+  font-size: 12px;
+}
+
+.defence-note {
+  font-size: 12px;
+}
+
+/* Dashboard footer */
+
+.dashboard-footer > div {
+  font-size: 11px;
+}
+
+/* Mobile heading adjustment */
+
+@media (max-width: 650px) {
+  .dashboard-intro h1 {
+    font-size: 29px;
+  }
+
+  .metric-value {
+    font-size: 30px;
+  }
+}
