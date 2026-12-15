@@ -1,4 +1,6 @@
-from fastapi import FastAPI, Request
+import os
+
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
@@ -34,10 +36,17 @@ app.add_exception_handler(
 
 
 # CORS configuration
+frontend_origin = os.getenv(
+    "FRONTEND_ORIGIN",
+    "http://localhost:5173"
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173"
+        origin.strip()
+        for origin in frontend_origin.split(",")
+        if origin.strip()
     ],
     allow_credentials=True,
     allow_methods=["*"],
